@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的履歷表（React）</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const professionalSkills = [
+  { name: '前端網頁開發(html/css/js)', percent: 95 },
+  { name: '後端網頁(laravel)', percent: 82 },
+  { name: '平面設計', percent: 78 },
+  { name: '插畫', percent: 70 },
+  { name: '品牌視覺規劃(CIS)', percent: 88 },
+  { name: '介面/網頁設計(UI/UX)', percent: 91 },
+  { name: 'AutoCAD製圖/程式開發(Lisp)', percent: 74 },
+  { name: '3D建模彩現', percent: 65 },
+  { name: '設計企劃/專案管理', percent: 80 }
+];
+
+const programSkills = [
+  { name: 'C++', score: 92 },
+  { name: 'VB.net', score: 80 },
+  { name: 'AutoLisp', score: 74 },
+  { name: 'Verilog', score: 76 },
+  { name: 'Python', score: 86 },
+  { name: 'Html/Css/Js', score: 97 },
+  { name: 'Pug/Sass', score: 84 }
+];
+
+const experienceData = [
+  {
+    year: '2014',
+    items: [
+      '康師傅 活動用體感切醬料包遊戲 程式開發',
+      '交大電機 高中生專區 網頁設計 / 開發',
+      '長庚醫院 聲熱石墨希 腦瘤治療新契機3D 動畫'
+    ]
+  },
+  {
+    year: '2015',
+    items: ['RemyMartin & Selinko 智慧酒瓶認證 UI/UX', 'Dyverse Studio 歧響音樂 互動官網 設計 / 開發']
+  },
+  {
+    year: '2016',
+    items: [
+      'Complex Festival 複雜生活節互動官網 設計 / 開發',
+      '花旗聯合勸募官網 設計 / 開發',
+      '世界健康大會官網 設計 / 開發',
+      '雜學校展覽 網頁開發',
+      '開設動畫互動網頁程式入門線上課程'
+    ]
+  },
+  {
+    year: '2017',
+    items: [
+      '台北聲音地景計畫官網 設計 / 開發',
+      '工研院綠能所 節電官網 設計/開發',
+      '睿軒 / 睿田生技公司官網開發',
+      'D-school 台大創新設計學院網站 設計 / 開發',
+      '開設動畫互動網頁特效入門線上課程'
+    ]
+  }
+];
+
+function SkillCircle({ name, percent }) {
+  const degree = (percent / 100) * 360;
+  const style = {
+    background: `conic-gradient(#4f87c5 0deg ${degree}deg, #e5e9ef ${degree}deg 360deg)`
+  };
+
+  return (
+    <div className="skill-item">
+      <div className="skill-circle" style={style}>
+        <span className="skill-percentage">{percent}%</span>
+      </div>
+      <div className="skill-name">{name}</div>
+    </div>
+  );
+}
+
+function ProgramItem({ name, score }) {
+  return (
+    <li className="program-item">
+      <span className="name">{name}</span>
+      <div className="program-progress">
+        <div className="program-progress-inner" style={{ width: `${score}%` }} />
+      </div>
+      <span>{score}%</span>
+    </li>
+  );
+}
+
+function App() {
+  return (
+    <div className="resume">
+      <div className="left">
+        <h1>吳哲宇</h1>
+        <h4>動畫互動網頁特效入門 | 墨雨設計</h4>
+        <hr />
+        <p>動畫互動網頁程式入門講師、墨雨設計 Monoame Design 負責人、設計與網頁全端雙棲的工程師，為了有趣的想法赴湯蹈火。</p>
+
+        <div className="btn-group">
+          <a href="#" className="btn1">作品集</a>
+          <a href="#" className="btn2">Github</a>
+        </div>
+
+        <div className="block">
+          <h4>Skills</h4>
+          <h2>專業技能</h2>
+          <div className="list-skill">
+            {professionalSkills.map((s, idx) => (<SkillCircle key={idx} name={s.name} percent={s.percent} />))}
+          </div>
+        </div>
+
+        <div className="block">
+          <h4>Programming Skill</h4>
+          <h2>程式技能</h2>
+          <ul className="listProgram">
+            {programSkills.map((p, idx) => (<ProgramItem key={idx} name={p.name} score={p.score} />))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="right">
+        <div className="block Experience">
+          <h4>Experience / Works</h4>
+          <h2>經歷與作品</h2>
+          <ul className="listExperience">
+            {experienceData.map((item, idx) => (
+              <li key={idx} className="year">
+                {item.year}
+                <ul>
+                  {item.items.map((it, idy) => <li key={idy}>{it}</li>)}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="block">
+          <h4>Contests</h4>
+          <h2>比賽經歷</h2>
+          <ul>
+            <li>宏碁數位創作獎第五屆首獎</li>
+            <li>宏碁數位創作獎第六屆首獎</li>
+            <li>宏碁數位創作獎第七屆首獎暨評審團大獎</li>
+            <li>宏碁數位創作獎第八屆優勝</li>
+            <li>宏碁數位創作獎第九屆首獎暨評審團大獎</li>
+            <li>智慧鐵人競賽高職組首獎</li>
+            <li>梅竹黑客松 微軟組首獎</li>
+            <li>經濟部智慧城市黒客松 實踐組首獎</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
